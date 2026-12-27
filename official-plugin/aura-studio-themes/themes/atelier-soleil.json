@@ -1,0 +1,57 @@
+{
+  "id": "atelier-soleil",
+  "label": "Atelier Soleil",
+  "mode": "light",
+  "seeds": {
+    "background": "#f9f6f0",
+    "foreground": "#171a23",
+    "primary": "#b45309",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#0369a1",
+    "sidebar": "#f3eee4e8",
+    "card": "#ffffffeb",
+    "homeGlow": "#f59e0b2e",
+    "border": "#b4530926",
+    "cardBorder": "#0284c724",
+    "link": "#0284c7",
+    "success": "#15803d",
+    "warning": "#b45309",
+    "error": "#be123c",
+    "sidebarStrong": "#efe8dcf5",
+    "cardStrong": "#fffffff7",
+    "borderStrong": "#b453094d",
+    "cardBorderStrong": "#0284c747"
+  },
+  "syntax": {
+    "comment": "#646c7d",
+    "punctuation": "#475569",
+    "property": "#0369a1",
+    "deleted": "#be123c",
+    "inserted": "#15803d",
+    "tag": "#b45309",
+    "constant": "#7c3aed",
+    "number": "#c2410c",
+    "string": "#0f766e",
+    "attrName": "#92400e",
+    "builtin": "#0284c7",
+    "operator": "#334155",
+    "variable": "#1e293b",
+    "attrValue": "#115e59",
+    "keyword": "#b45309",
+    "function": "#0369a1",
+    "className": "#6d28d9",
+    "regex": "#be123c"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/atelier_soleil.jpg",
+      "rendering": "auto",
+      "opacity": 0.86
+    },
+    "chat": {
+      "src": "assets/atelier_soleil.jpg",
+      "rendering": "auto",
+      "opacity": 0.22
+    }
+  }
+}

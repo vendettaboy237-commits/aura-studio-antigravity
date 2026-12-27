@@ -1,0 +1,26 @@
+# Rust build outputs & compiled binaries
+/target/
+/dist/
+*.exe
+*.pdb
+
+# Local daemon runtime state & session secrets (NEVER commit)
+daemon.log
+daemon.pid
+runtime.json
+theme_config.json
+silent-start.vbs
+
+# Personal user media uploads
+themes/user_media/*
+!themes/user_media/.gitkeep
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+node_modules/
+__pycache__/
+*.pyc

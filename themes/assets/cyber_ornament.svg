@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 48" fill="none">
+  <defs>
+    <linearGradient id="cyberGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#fb7185" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#2dd4bf" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <polyline points="14,24 58,24 68,14 120,14 130,24 174,24" stroke="url(#cyberGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="86" y="18" width="16" height="12" rx="2" stroke="#2dd4bf" stroke-width="1.5" fill="rgba(10,14,23,0.85)"/>
+  <circle cx="94" cy="24" r="2.6" fill="#fb7185"/>
+  <line x1="72" y1="32" x2="116" y2="32" stroke="url(#cyberGrad)" stroke-width="1.2" opacity="0.7"/>
+</svg>

@@ -1,0 +1,45 @@
+[package]
+name = "aura-theme"
+version = "2.1.0"
+edition = "2021"
+authors = ["Vendetta 237 <231055021+vendettaboy237-commits@users.noreply.github.com>"]
+description = "Aura Studio by Vendetta 237 — Security-hardened Rust theme engine, 10 WCAG AA themes, bilingual Control Center & interactive 3D WebGL companion for Antigravity"
+license = "MIT"
+repository = "https://github.com/vendettaboy237-commits/aura-studio-antigravity"
+homepage = "https://github.com/vendettaboy237-commits/aura-studio-antigravity"
+readme = "README.md"
+keywords = ["antigravity", "theme", "customization", "webgl", "daemon"]
+categories = ["command-line-utilities", "gui"]
+
+[lib]
+name = "aura_theme"
+path = "src/lib.rs"
+
+[[bin]]
+name = "aura-theme"
+path = "src/main.rs"
+
+[[bin]]
+name = "aura-theme-daemon"
+path = "src/bin/daemon.rs"
+
+[dependencies]
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

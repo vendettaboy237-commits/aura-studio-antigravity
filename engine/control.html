@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aura Studio — Control Center</title>
+<style>
+  :root {
+    --bg: #060913;
+    --panel: rgba(13, 19, 34, 0.88);
+    --border: rgba(56, 189, 248, 0.24);
+    --accent: #38bdf8;
+    --accent-ink: #050812;
+    --accent2: #a855f7;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 42%),
+      radial-gradient(circle at 85% 18%, rgba(168, 85, 247, 0.16), transparent 44%),
+      linear-gradient(180deg, #060913 0%, #090e1c 100%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    padding: 28px 20px 64px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 18px 24px; border-radius: 18px;
+    background: var(--panel); border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    margin-bottom: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 46px; height: 46px; border-radius: 13px; object-fit: cover; border: 1px solid var(--border); box-shadow: 0 0 20px rgba(56,189,248,0.28); }
+  .brand h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+  .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+  .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lang-pill { display: inline-flex; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: rgba(0,0,0,0.34); }
+  .lang-pill button { border: none; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; background: transparent; color: #cbd5e1; transition: background 0.15s ease, color 0.15s ease; }
+  .lang-pill button:hover { color: #ffffff; background: rgba(255,255,255,0.06); }
+  .lang-pill button.active { background: var(--accent); color: var(--accent-ink); }
+  .btn {
+    border: 1px solid rgba(148,163,184,0.28); background: rgba(255,255,255,0.06); color: var(--text);
+    padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); }
+  .btn.active-chip { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid transparent; font-weight: 700; }
+  .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+  .btn-danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.45); color: #fecaca; }
+  .btn-danger:hover { background: rgba(239,68,68,0.32); }
+
+  .status-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 20px;
+  }
+  .stat-card {
+    padding: 15px 18px; border-radius: 15px; background: var(--panel); border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 999px; flex-shrink: 0; }
+  .dot.ok { background: #34d399; box-shadow: 0 0 12px #34d399; }
+  .dot.warn { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; }
+  .stat-title { font-size: 13px; font-weight: 600; }
+  .stat-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .callout {
+    padding: 14px 18px; border-radius: 14px; margin-bottom: 20px;
+    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.36);
+    font-size: 13px; line-height: 1.5; color: #f0f9ff; display: none;
+  }
+  .callout.show { display: block; }
+
+  .grid-main { display: grid; grid-template-columns: 1.38fr 0.82fr; gap: 18px; }
+  @media (max-width: 900px) { .grid-main { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px;
+    padding: 20px 22px; margin-bottom: 18px;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; }
+  .card .sub { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+  .filter-bar { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  .filter-btn {
+    border: 1px solid rgba(148,163,184,0.28); background: rgba(15,23,42,0.55); color: #e2e8f0;
+    padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: #ffffff; }
+  .filter-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+  .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 560px) { .preset-grid { grid-template-columns: 1fr; } }
+  .preset {
+    border-radius: 14px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.11);
+    background: rgba(9, 13, 24, 0.92); cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .preset:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .preset.active { border-color: var(--accent); box-shadow: 0 0 22px rgba(56,189,248,0.24); }
+  .preset-thumb {
+    height: 98px; background-size: cover; background-position: center; position: relative;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 10px;
+  }
+  .preset-title-pill {
+    font-size: 12.5px; font-weight: 700; color: #f8fafc;
+    background: rgba(6, 9, 18, 0.80); border: 1px solid rgba(255,255,255,0.16);
+    padding: 3px 9px; border-radius: 999px; max-width: 72%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .preset-mode-badge {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.04em;
+    padding: 3px 8px; border-radius: 999px; flex-shrink: 0;
+  }
+  .preset-mode-badge.dark { background: rgba(15, 23, 42, 0.88); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.34); }
+  .preset-mode-badge.light { background: rgba(255, 255, 255, 0.94); color: #0f172a; border: 1px solid rgba(15,23,42,0.22); }
+  .preset-foot { padding: 9px 11px; font-size: 11.5px; color: #cbd5e1; display: flex; align-items: center; gap: 8px; }
+  .preset-dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
+
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .row label { font-size: 13px; color: #e2e8f0; }
+  input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+  input[type="text"], textarea {
+    background: rgba(0,0,0,0.38); border: 1px solid rgba(255,255,255,0.16); color: var(--text);
+    border-radius: 8px; padding: 7px 10px; font-size: 12.5px; font-family: inherit;
+  }
+  .swatches { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .swatch { width: 26px; height: 26px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.24); cursor: pointer; }
+  .swatch.active { border-color: #ffffff; transform: scale(1.1); }
+
+  .pet-stage {
+    position: relative; height: 204px; border-radius: 14px;
+    background: radial-gradient(circle at 50% 45%, rgba(56,189,248,0.16), rgba(6,9,18,0.94));
+    border: 1px solid rgba(255,255,255,0.09);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden;
+  }
+  .pet-stage canvas { cursor: pointer; }
+  .pet-hint { position: absolute; bottom: 8px; font-size: 11px; color: #cbd5e1; pointer-events: none; background: rgba(6,9,18,0.65); padding: 2px 10px; border-radius: 999px; }
+  .pet-demo-bar { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .pet-demo-bar button { padding: 5px 10px; font-size: 11.5px; border-radius: 9px; }
+  .pet-tip {
+    margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+    background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148,163,184,0.20);
+    font-size: 11.5px; line-height: 1.5; color: #cbd5e1;
+  }
+
+  .dropzone {
+    border: 1.5px dashed var(--border); border-radius: 14px; padding: 16px; text-align: center;
+    background: rgba(15, 23, 42, 0.35); cursor: pointer; display: block; margin-top: 14px;
+  }
+  .dropzone:hover { background: rgba(56, 189, 248, 0.10); }
+  .toast {
+    position: fixed; right: 22px; bottom: 22px; padding: 10px 16px; border-radius: 12px;
+    background: rgba(9, 15, 28, 0.96); border: 1px solid var(--accent); color: #f8fafc;
+    font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    opacity: 0; transform: translateY(10px); transition: all 0.22s ease; pointer-events: none; z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="/assets/aura_logo.jpg" alt="Aura Studio" />
+      <div>
+        <h1>Aura Studio <span style="font-size:12px;color:var(--accent);font-weight:700;vertical-align:middle;">Control Center v2.1</span></h1>
+        <p id="t-subtitle"></p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="lang-pill">
+        <button id="lang-fr" type="button">FR</button>
+        <button id="lang-en" type="button">EN</button>
+      </div>
+      <button id="btn-repair" class="btn" type="button"></button>
+      <button id="btn-uninstall" class="btn btn-danger" type="button"></button>
+    </div>
+  </header>
+
+  <section class="status-strip">
+    <div class="stat-card">
+      <span id="dot-daemon" class="dot ok"></span>
+      <div>
+        <div id="st-daemon-title" class="stat-title"></div>
+        <div id="st-daemon-sub" class="stat-sub"></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span id="dot-agy" class="dot warn"></span>
+      <div>
+        <div id="st-agy-title" class="stat-title"></div>
+        <div id="st-agy-sub" class="stat-sub"></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="dot ok"></span>
+      <div>
+        <div id="st-sec-title" class="stat-title"></div>
+        <div id="st-sec-sub" class="stat-sub"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="restart-callout" class="callout"></div>
+
+  <div class="grid-main">
+    <div>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="t-themes-h"></h2>
+            <p id="t-themes-sub" class="sub"></p>
+          </div>
+          <div id="cat-filters" class="filter-bar"></div>
+        </div>
+        <div id="preset-grid" class="preset-grid"></div>
+        <label class="dropzone" id="dropzone">
+          <strong id="t-drop-title" style="display:block;font-size:13px;"></strong>
+          <span id="t-drop-sub" style="font-size:11.5px;color:var(--muted);"></span>
+          <input id="file-upload" type="file" accept="image/*,video/mp4,video/webm,audio/*" style="display:none;" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2 id="t-tune-h"></h2>
+        <p id="t-tune-sub" class="sub" style="margin-bottom:16px;"></p>
+        <div class="row">
+          <label id="t-dim-lbl"></label>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input id="ctrl-dim" type="range" min="15" max="92" value="62" style="width:170px;" />
+            <span id="val-dim" style="min-width:38px;text-align:right;font-size:12.5px;color:var(--muted);">62%</span>
+          </div>
+        </div>
+        <div class="row">
+          <label id="t-blur-lbl"></label>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input id="ctrl-blur" type="range" min="0" max="16" value="4" style="width:170px;" />
+            <span id="val-blur" style="min-width:38px;text-align:right;font-size:12.5px;color:var(--muted);">4px</span>
+          </div>
+        </div>
+        <div class="row">
+          <label id="t-accent-lbl"></label>
+          <div class="swatches" id="accent-swatches"></div>
+        </div>
+        <div class="row">
+          <label><input id="ctrl-boot" type="checkbox" /> <span id="t-boot-lbl"></span></label>
+          <label><input id="ctrl-sketch" type="checkbox" /> <span id="t-sketch-lbl"></span></label>
+          <label><input id="ctrl-sound" type="checkbox" /> <span id="t-sound-lbl"></span></label>
+        </div>
+        <div class="row" style="margin-bottom:0;">
+          <label id="t-op-lbl"></label>
+          <div style="display:flex;gap:8px;flex:1;max-width:280px;">
+            <input id="ctrl-op" type="text" maxlength="24" style="flex:1;" />
+            <button id="btn-save-op" class="btn btn-primary" type="button"></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card">
+        <h2 id="t-pet-h"></h2>
+        <p id="t-pet-sub" class="sub" style="margin-bottom:14px;"></p>
+        <div class="pet-stage">
+          <canvas id="pet-preview" width="340" height="340" style="width:176px;height:176px;"></canvas>
+          <div id="t-pet-hint" class="pet-hint"></div>
+        </div>
+        <div class="pet-demo-bar">
+          <button id="btn-demo-treat" class="btn" type="button"></button>
+          <button id="btn-demo-spin" class="btn" type="button"></button>
+          <button id="btn-demo-sleep" class="btn" type="button"></button>
+        </div>
+        <div class="row">
+          <label><input id="ctrl-pet-on" type="checkbox" /> <span id="t-pet-on"></span></label>
+          <div class="lang-pill">
+            <button id="pet-cat" type="button"></button>
+            <button id="pet-dog" type="button"></button>
+            <button id="pet-fox" type="button"></button>
+          </div>
+        </div>
+        <div class="row">
+          <label id="t-coat-lbl"></label>
+          <div id="coat-btns" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+        <div class="row">
+          <label id="t-acc-lbl"></label>
+          <div id="acc-btns" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+        <div class="row" style="margin-bottom:0;">
+          <label id="t-petsize-lbl"></label>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input id="ctrl-petsize" type="range" min="100" max="200" value="148" style="width:130px;" />
+            <span id="val-petsize" style="font-size:12px;color:var(--muted);">148px</span>
+          </div>
+        </div>
+        <div id="t-pet-tip" class="pet-tip"></div>
+      </section>
+    </div>
+  </div>
+  <footer style="margin-top: 8px; padding: 14px 20px; border-radius: 14px; background: var(--panel); border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted);">
+    <span>Aura Studio v2.1 • Crafted by <strong style="color: var(--accent);">Vendetta 237</strong></span>
+    <span>Open Source MIT • <a href="https://github.com/vendettaboy237-commits/aura-studio-antigravity" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none; font-weight: 600;">GitHub</a></span>
+  </footer>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const TOKEN = new URLSearchParams(location.search).get('token') || '';
+const I18N = {
+  fr: {
+    subtitle: 'Catalogue 10 thèmes WCAG, compagnon 3D interactif & personnalisation en direct',
+    repair: 'Réparer après mise à jour',
+    uninstall: 'Désinstaller',
+    daemonOk: 'Daemon Aura Studio actif',
+    secTitle: 'Serveur local sécurisé',
+    secSub: 'Authentifié par jeton • 127.0.0.1 uniquement',
+    agyConnected: (n) => `Antigravity connecté (${n} fenêtre${n > 1 ? 's' : ''})`,
+    agyConnectedSub: 'Chaque changement s’applique en direct dans Antigravity !',
+    agyWaiting: 'En attente d’Antigravity',
+    agyWaitingSub: 'Fermez complètement Antigravity puis rouvrez-le.',
+    restartMsg: '💡 <strong>Dernière étape simple :</strong> Quittez complètement <strong>Antigravity</strong> (vérifiez aussi la petite icône près de l’horloge Windows → Quitter) puis relancez-le depuis le Menu Démarrer. Votre thème et votre compagnon 3D apparaîtront aussitôt !',
+    themesH: 'Catalogue de Thèmes & Médias',
+    themesSub: '10 thèmes contrastés (Sombre & Clair) + scènes animées. Cliquez pour appliquer en direct.',
+    filterAll: 'Tous',
+    filterDark: 'Sombres',
+    filterLight: 'Clairs',
+    dropTitle: 'Glissez-déposez une image, vidéo (.mp4/.webm) ou son (.mp3/.wav) ici',
+    dropSub: 'Ou cliquez pour parcourir vos fichiers',
+    tuneH: 'Réglages Rapides',
+    tuneSub: 'Tous les changements sont sauvegardés et synchronisés en direct.',
+    dimLbl: 'Assombrissement du fond',
+    blurLbl: 'Flou verre dépoli (120 fps)',
+    accentLbl: 'Couleur d’accent',
+    bootLbl: 'Boot HUD',
+    sketchLbl: 'Révélation Esquisse',
+    soundLbl: 'Son fin de tâche',
+    opLbl: 'Nom Opérateur (Boot HUD)',
+    save: 'OK',
+    petH: 'Compagnon 3D Interactif v2',
+    petSub: 'Chat, Shiba ou Renard 3D WebGL avec accessoires, sieste auto & réactions clavier.',
+    petHint: 'Clique pour caresser • Essaie les actions ci-dessous ✨',
+    demoTreat: '🍖 Friandise',
+    demoSpin: '✨ Pirouette 360°',
+    demoSleep: '😴 Sieste',
+    demoWake: '☀️ Réveiller',
+    petOn: 'Afficher dans Antigravity',
+    petCat: '🐱 Chat',
+    petDog: '🐶 Chien',
+    petFox: '🦊 Renard',
+    coatLbl: 'Pelage',
+    accLbl: 'Accessoire 3D',
+    petSizeLbl: 'Taille dans Antigravity',
+    coats: { cream: 'Crème', shiba: 'Shiba Doré', fox: 'Renard Roux', night: 'Minuit', cosmic: 'Aura Bleu' },
+    accs: { none: 'Aucun', crown: '👑 Couronne', visor: '🕶️ Visière', halo: '✨ Halo' },
+    petTip: '<strong>Astuce dans Antigravity :</strong> Fais un <strong>clic droit</strong> sur ton compagnon pour ouvrir son menu rapide (friandises, pirouette 360°, sieste). Il tapote des pattes quand tu écris et s’endort (zZz) après 45 s de pause.',
+    savedToast: 'Synchronisé avec Antigravity ✓',
+    repairedToast: 'Raccourcis et payload réparés ✓',
+    uninstallConfirm: 'Voulez-vous désinstaller Aura Studio et restaurer l’interface par défaut d’Antigravity ?',
+    uninstalledToast: 'Aura Studio désinstallé. Vous pouvez fermer cet onglet.',
+    uploadedToast: 'Média importé et appliqué ✓',
+    resetAccent: 'Défaut'
+  },
+  en: {
+    subtitle: '10 WCAG-verified themes, interactive 3D companion & real-time customizer',
+    repair: 'Repair after Update',
+    uninstall: 'Uninstall',
+    daemonOk: 'Aura Studio Daemon Running',
+    secTitle: 'Secured Local Server',
+    secSub: 'Session-token authenticated • 127.0.0.1 only',
+    agyConnected: (n) => `Antigravity Connected (${n} window${n > 1 ? 's' : ''})`,
+    agyConnectedSub: 'Every change syncs live into Antigravity!',
+    agyWaiting: 'Waiting for Antigravity',
+    agyWaitingSub: 'Quit Antigravity completely and reopen it.',
+    restartMsg: '💡 <strong>One quick step:</strong> Quit <strong>Antigravity</strong> completely (check the system tray near your Windows clock → Quit) and reopen it from the Start Menu. Your theme and 3D companion will appear immediately!',
+    themesH: 'Theme Catalog & Media',
+    themesSub: '10 high-contrast Dark & Light themes + animated scenes. Click any preset to apply live.',
+    filterAll: 'All',
+    filterDark: 'Dark',
+    filterLight: 'Light',
+    dropTitle: 'Drag & drop an image, video (.mp4/.webm), or audio (.mp3/.wav) here',
+    dropSub: 'Or click to browse your files',
+    tuneH: 'Quick Controls',
+    tuneSub: 'All changes save automatically and sync live to open windows.',
+    dimLbl: 'Backdrop Dimming',
+    blurLbl: 'Pre-baked Glass Blur',
+    accentLbl: 'Accent Color',
+    bootLbl: 'Boot HUD',
+    sketchLbl: 'Sketch Reveal',
+    soundLbl: 'Task Sound',
+    opLbl: 'Operator Name (Boot HUD)',
+    save: 'Save',
+    petH: 'Interactive 3D Companion v2',
+    petSub: 'Real-time WebGL 3D Cat, Shiba, or Fox with 3D accessories, auto-nap & typing reactions.',
+    petHint: 'Click to pet • Try the live actions below ✨',
+    demoTreat: '🍖 Treat',
+    demoSpin: '✨ 360° Spin',
+    demoSleep: '😴 Nap',
+    demoWake: '☀️ Wake',
+    petOn: 'Show in Antigravity',
+    petCat: '🐱 Cat',
+    petDog: '🐶 Dog',
+    petFox: '🦊 Fox',
+    coatLbl: 'Coat',
+    accLbl: '3D Accessory',
+    petSizeLbl: 'Size in Antigravity',
+    coats: { cream: 'Cream', shiba: 'Golden Shiba', fox: 'Red Fox', night: 'Midnight', cosmic: 'Aura Blue' },
+    accs: { none: 'None', crown: '👑 Crown', visor: '🕶️ Visor', halo: '✨ Halo' },
+    petTip: '<strong>Tip inside Antigravity:</strong> <strong>Right-click</strong> your pet for quick actions (treats, 360° spin, nap). It taps its paws while you type and auto-naps (zZz) after 45s idle.',
+    savedToast: 'Synced to Antigravity ✓',
+    repairedToast: 'Shortcuts & payload repaired ✓',
+    uninstallConfirm: 'Uninstall Aura Studio and restore Antigravity’s default UI?',
+    uninstalledToast: 'Aura Studio uninstalled. You can close this tab.',
+    uploadedToast: 'Media uploaded & applied ✓',
+    resetAccent: 'Reset'
+  }
+};
+
+const SWATCHES = ['#38bdf8', '#a855f7', '#fb7185', '#f472b6', '#34d399', '#fbbf24', '#0369a1', '#15803d'];
+let state = {
+  lang: 'fr', themeName: 'Aura Nebula', dimming: 62, glassBlur: 4, accentOverride: '',
+  bootIntro: true, sketchReveal: true, taskVoiceEnabled: true, operatorName: 'OPERATOR',
+  petEnabled: true, petType: 'cat', petCoat: 'cream', petAcc: 'none', petSize: 148
+};
+let activeCategory = 'all';
+let themesMap = {};
+let statusData = { pid: 0, ramMb: 0, cdpPages: 0 };
+const previewCtrl = { happy: 0, spin: 0, sleep: false };
+
+function contrastInk(hex) {
+  const m = String(hex || '').trim().match(/^#([0-9a-f]{6})$/i);
+  if (!m) return '#050812';
+  const n = parseInt(m[1], 16);
+  const chan = (c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  const lum = 0.2126 * chan((n >> 16) & 255) + 0.7152 * chan((n >> 8) & 255) + 0.0722 * chan(n & 255);
+  return lum > 0.34 ? '#050812' : '#ffffff';
+}
+
+function apiHeaders(extra = {}) {
+  return Object.assign({ 'X-Aura-Token': TOKEN }, extra);
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+async function savePatch(patch, silent = false) {
+  Object.assign(state, patch);
+  renderUI();
+  try {
+    const r = await fetch('/api/config', {
+      method: 'POST',
+      headers: apiHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(patch)
+    });
+    if (r.ok && !silent) showToast(I18N[state.lang].savedToast);
+  } catch (e) {}
+}
+
+function renderUI() {
+  const t = I18N[state.lang === 'en' ? 'en' : 'fr'];
+  document.documentElement.lang = state.lang;
+  document.getElementById('lang-fr').classList.toggle('active', state.lang === 'fr');
+  document.getElementById('lang-en').classList.toggle('active', state.lang === 'en');
+  document.getElementById('t-subtitle').textContent = t.subtitle;
+  document.getElementById('btn-repair').textContent = t.repair;
+  document.getElementById('btn-uninstall').textContent = t.uninstall;
+  document.getElementById('st-daemon-title').textContent = t.daemonOk;
+  document.getElementById('st-daemon-sub').textContent = `PID ${statusData.pid || '—'} • ${statusData.ramMb ? statusData.ramMb.toFixed(1) + ' MB RAM' : 'Rust Native'}`;
+  document.getElementById('st-sec-title').textContent = t.secTitle;
+  document.getElementById('st-sec-sub').textContent = t.secSub;
+
+  const connected = (statusData.cdpPages || 0) > 0;
+  document.getElementById('dot-agy').className = 'dot ' + (connected ? 'ok' : 'warn');
+  document.getElementById('st-agy-title').textContent = connected ? t.agyConnected(statusData.cdpPages) : t.agyWaiting;
+  document.getElementById('st-agy-sub').textContent = connected ? t.agyConnectedSub : t.agyWaitingSub;
+  const callout = document.getElementById('restart-callout');
+  callout.innerHTML = t.restartMsg;
+  callout.classList.toggle('show', !connected);
+
+  document.getElementById('t-themes-h').textContent = t.themesH;
+  document.getElementById('t-themes-sub').textContent = t.themesSub;
+  document.getElementById('t-drop-title').textContent = t.dropTitle;
+  document.getElementById('t-drop-sub').textContent = t.dropSub;
+  document.getElementById('t-tune-h').textContent = t.tuneH;
+  document.getElementById('t-tune-sub').textContent = t.tuneSub;
+  document.getElementById('t-dim-lbl').textContent = t.dimLbl;
+  document.getElementById('t-blur-lbl').textContent = t.blurLbl;
+  document.getElementById('t-accent-lbl').textContent = t.accentLbl;
+  document.getElementById('t-boot-lbl').textContent = t.bootLbl;
+  document.getElementById('t-sketch-lbl').textContent = t.sketchLbl;
+  document.getElementById('t-sound-lbl').textContent = t.soundLbl;
+  document.getElementById('t-op-lbl').textContent = t.opLbl;
+  document.getElementById('btn-save-op').textContent = t.save;
+  document.getElementById('t-pet-h').textContent = t.petH;
+  document.getElementById('t-pet-sub').textContent = t.petSub;
+  document.getElementById('t-pet-hint').textContent = t.petHint;
+  document.getElementById('btn-demo-treat').textContent = t.demoTreat;
+  document.getElementById('btn-demo-spin').textContent = t.demoSpin;
+  document.getElementById('btn-demo-sleep').textContent = previewCtrl.sleep ? t.demoWake : t.demoSleep;
+  document.getElementById('t-pet-on').textContent = t.petOn;
+  document.getElementById('pet-cat').textContent = t.petCat;
+  document.getElementById('pet-dog').textContent = t.petDog;
+  document.getElementById('pet-fox').textContent = t.petFox;
+  document.getElementById('pet-cat').classList.toggle('active', state.petType !== 'dog' && state.petType !== 'fox');
+  document.getElementById('pet-dog').classList.toggle('active', state.petType === 'dog');
+  document.getElementById('pet-fox').classList.toggle('active', state.petType === 'fox');
+  document.getElementById('t-coat-lbl').textContent = t.coatLbl;
+  document.getElementById('t-acc-lbl').textContent = t.accLbl;
+  document.getElementById('t-petsize-lbl').textContent = t.petSizeLbl;
+  document.getElementById('t-pet-tip').innerHTML = t.petTip;
+
+  document.getElementById('ctrl-dim').value = state.dimming;
+  document.getElementById('val-dim').textContent = state.dimming + '%';
+  document.getElementById('ctrl-blur').value = state.glassBlur;
+  document.getElementById('val-blur').textContent = state.glassBlur + 'px';
+  document.getElementById('ctrl-boot').checked = !!state.bootIntro;
+  document.getElementById('ctrl-sketch').checked = !!state.sketchReveal;
+  document.getElementById('ctrl-sound').checked = !!state.taskVoiceEnabled;
+  if (document.activeElement !== document.getElementById('ctrl-op')) {
+    document.getElementById('ctrl-op').value = state.operatorName || 'OPERATOR';
+  }
+  document.getElementById('ctrl-pet-on').checked = state.petEnabled !== false;
+  document.getElementById('ctrl-petsize').value = state.petSize || 148;
+  document.getElementById('val-petsize').textContent = (state.petSize || 148) + 'px';
+
+  const activeAccent = state.accentOverride || (themesMap[state.themeName] && themesMap[state.themeName].primary) || '#38bdf8';
+  document.documentElement.style.setProperty('--accent', activeAccent);
+  document.documentElement.style.setProperty('--accent-ink', contrastInk(activeAccent));
+
+  const entries = Object.entries(themesMap);
+  const darkCount = entries.filter(([, th]) => !th.isLight).length;
+  const lightCount = entries.filter(([, th]) => !!th.isLight).length;
+  const filterBar = document.getElementById('cat-filters');
+  const filters = [
+    ['all', `${t.filterAll} (${entries.length})`],
+    ['dark', `${t.filterDark} (${darkCount})`],
+    ['light', `${t.filterLight} (${lightCount})`]
+  ];
+  filterBar.innerHTML = filters.map(([cat, lbl]) =>
+    `<button type="button" class="filter-btn ${activeCategory === cat ? 'active' : ''}" data-cat="${cat}">${lbl}</button>`
+  ).join('');
+  filterBar.querySelectorAll('button').forEach((b) => {
+    b.onclick = () => { activeCategory = b.dataset.cat; renderUI(); };
+  });
+
+  const visibleEntries = entries.filter(([, th]) => {
+    if (activeCategory === 'dark') return !th.isLight;
+    if (activeCategory === 'light') return !!th.isLight;
+    return true;
+  });
+
+  const grid = document.getElementById('preset-grid');
+  grid.innerHTML = visibleEntries.map(([name, th]) => {
+    const bg = th.wallpaper
+      ? `linear-gradient(180deg, rgba(6,9,18,0.06), rgba(6,9,18,0.68)), url('/${th.wallpaper}')`
+      : (th.pureBg || th.bg);
+    const modeClass = th.isLight ? 'light' : 'dark';
+    const modeLabel = th.isLight ? (state.lang === 'en' ? 'LIGHT' : 'CLAIR') : (state.lang === 'en' ? 'DARK' : 'SOMBRE');
+    return `
+      <div class="preset ${state.themeName === name ? 'active' : ''}" data-theme="${name}">
+        <div class="preset-thumb" style="background-image:${bg};">
+          <span class="preset-title-pill">${name}</span>
+          <small class="preset-mode-badge ${modeClass}">${modeLabel}</small>
+        </div>
+        <div class="preset-foot">
+          <span class="preset-dot" style="background:${th.primary || '#38bdf8'};"></span>
+          <span>${th.concept || ''}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+  grid.querySelectorAll('.preset').forEach((el) => {
+    el.onclick = () => savePatch({ themeName: el.dataset.theme, bubbleName: el.dataset.theme, customWp: '', wpMode: 'image', wpEnabled: true });
+  });
+
+  const sw = document.getElementById('accent-swatches');
+  sw.innerHTML = SWATCHES.map((hex) => `<button type="button" class="swatch ${state.accentOverride === hex ? 'active' : ''}" data-hex="${hex}" style="background:${hex};"></button>`).join('')
+    + `<button type="button" class="btn" id="btn-rst-accent" style="padding:4px 9px;font-size:11px;">${t.resetAccent}</button>`;
+  sw.querySelectorAll('.swatch').forEach((b) => b.onclick = () => savePatch({ accentOverride: b.dataset.hex }));
+  document.getElementById('btn-rst-accent').onclick = () => savePatch({ accentOverride: '' });
+
+  const cb = document.getElementById('coat-btns');
+  cb.innerHTML = Object.entries(t.coats).map(([k, lbl]) =>
+    `<button type="button" class="btn ${state.petCoat === k ? 'active-chip' : ''}" data-coat="${k}" style="padding:5px 9px;font-size:11.5px;">${lbl}</button>`
+  ).join('');
+  cb.querySelectorAll('button').forEach((b) => b.onclick = () => savePatch({ petCoat: b.dataset.coat, petEnabled: true }));
+
+  const ab = document.getElementById('acc-btns');
+  ab.innerHTML = Object.entries(t.accs).map(([k, lbl]) =>
+    `<button type="button" class="btn ${(state.petAcc || 'none') === k ? 'active-chip' : ''}" data-acc="${k}" style="padding:5px 9px;font-size:11.5px;">${lbl}</button>`
+  ).join('');
+  ab.querySelectorAll('button').forEach((b) => b.onclick = () => savePatch({ petAcc: b.dataset.acc, petEnabled: true }));
+}
+
+// Live 3D WebGL Preview v2 for Cat, Shiba Dog & Fox + 3D Accessories
+(function initPreview3D() {
+  const canvas = document.getElementById('pet-preview');
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+  if (!gl) return;
+  const COATS = {
+    cream:  { main: [0.95, 0.91, 0.84], belly: [0.99, 0.97, 0.93], ear: [0.96, 0.68, 0.72] },
+    shiba:  { main: [0.88, 0.56, 0.27], belly: [0.98, 0.94, 0.87], ear: [0.94, 0.70, 0.66] },
+    fox:    { main: [0.92, 0.40, 0.16], belly: [0.99, 0.96, 0.92], ear: [0.16, 0.13, 0.16] },
+    night:  { main: [0.16, 0.19, 0.28], belly: [0.34, 0.39, 0.52], ear: [0.85, 0.52, 0.68] },
+    cosmic: { main: [0.32, 0.56, 0.88], belly: [0.86, 0.92, 0.99], ear: [0.76, 0.58, 0.96] }
+  };
+  const vsSrc = `attribute vec2 aPos; varying vec2 vUv; void main(){ vUv=aPos*0.5+0.5; gl_Position=vec4(aPos,0.0,1.0); }`;
+  const fsSrc = `
+    precision highp float; varying vec2 vUv;
+    uniform float uTime, uType, uAccType, uBlink, uHappy, uSleep, uSpin;
+    uniform vec2 uLook; uniform vec3 uMain, uBelly, uEar, uAcc;
+    mat2 r2(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }
+    float smin(float a,float b,float k){ float h=clamp(0.5+0.5*(b-a)/k,0.,1.); return mix(b,a,h)-k*h*(1.-h); }
+    float sdEll(vec3 p,vec3 r){ float k0=length(p/r),k1=length(p/(r*r)); return k0*(k0-1.)/max(k1,.0001); }
+    float sdCap(vec3 p,vec3 a,vec3 b,float r){ vec3 pa=p-a,ba=b-a; return length(pa-ba*clamp(dot(pa,ba)/max(dot(ba,ba),.0001),0.,1.))-r; }
+    float sdTorus(vec3 p,vec2 t){ return length(vec2(length(p.xz)-t.x,p.y))-t.y; }
+    float sdBox(vec3 p,vec3 b,float r){ vec3 q=abs(p)-b; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r; }
+    float sdCone(vec3 p,float r1,float r2,float h){ vec2 q=vec2(length(p.xz),p.y); float b=(r1-r2)/h,a=sqrt(max(1.-b*b,.0001)),k=dot(q,vec2(-b,a)); if(k<0.)return length(q)-r1; if(k>a*h)return length(q-vec2(0.,h))-r2; return dot(q,vec2(a,b))-r1; }
+    vec2 opU(vec2 a,vec2 b){ return a.x<b.x?a:b; }
+    vec2 mapP(vec3 p){
+      float sj=sin(uSpin*3.1415926)*.22;
+      float bnc=mix(sin(uTime*2.8)*.02+uHappy*abs(sin(uTime*11.))*.11, sin(uTime*1.1)*.012-.05, uSleep)+sj;
+      vec3 q=p-vec3(0.,bnc,0.);
+      q.xz*=r2(uSpin*6.2831853);
+      float torso=sdEll(q-vec3(0.,-.38,-.04),vec3(.34,.38,.31));
+      vec3 sp=vec3(abs(q.x),q.y,q.z);
+      float body=smin(smin(torso,sdEll(sp-vec3(.24,-.58,-.07),vec3(.15,.16,.18)),.09),sdCap(sp,vec3(.15,-.58,.14),vec3(.16,-.71,.25),.095),.06);
+      float wag=sin(uTime*mix(2.8+uHappy*9.,0.9,uSleep))*mix(.18+uHappy*.22,0.06,uSleep);
+      float td; bool foxTip=false;
+      if(uType<.5){ vec3 tp=q-vec3(.20,-.56,-.26); tp.xy*=r2(-.35+wag); td=smin(sdCap(tp,vec3(0.),vec3(.22,.34,-.06),.062),sdCap(tp,vec3(.22,.34,-.06),vec3(.14,.58,.02),.052),.08); }
+      else if(uType<1.5){ vec3 tp=q-vec3(0.,-.45,-.34); tp.xz*=r2(wag*1.4); td=smin(sdCap(tp,vec3(0.,-.04,.06),vec3(0.,.22,-.10),.088),length(tp-vec3(0.,.27,.02))-.092,.07); }
+      else{ vec3 tp=q-vec3(.22,-.56,-.24); tp.xy*=r2(-.28+wag); td=smin(sdCap(tp,vec3(0.),vec3(.28,.26,-.08),.11),sdEll(tp-vec3(.32,.44,-.02),vec3(.13,.22,.13)),.09); foxTip=(tp.y>.43&&td<.04); }
+      body=smin(body,td,.06);
+      float colr=sdTorus(q-vec3(0.,-.10,.02),vec2(.24,.036));
+      float chm=length(q-vec3(0.,-.16,.27))-.052;
+      vec3 hp=q-vec3(0.,mix(.14,.09,uSleep),.05); hp.xz*=r2(-uLook.x*.45*(1.-uSleep)); hp.yz*=r2(mix(uLook.y*.3,0.34,uSleep));
+      vec3 hsp=vec3(abs(hp.x),hp.y,hp.z);
+      float head=smin(sdEll(hp,(uType>1.5)?vec3(.43,.36,.39):vec3(.45,.38,.40)),sdEll(hsp-vec3(.24,-.08,.16),vec3(.20,.16,.18)),.10);
+      float sn=(uType<.5)?sdEll(hp-vec3(0.,-.07,.35),vec3(.14,.10,.11)):((uType<1.5)?sdEll(hp-vec3(0.,-.08,.38),vec3(.17,.125,.19)):sdEll(hp-vec3(0.,-.08,.41),vec3(.145,.105,.24)));
+      float ns=(uType<.5)?sdEll(hp-vec3(0.,-.03,.45),vec3(.048,.036,.038)):((uType<1.5)?sdEll(hp-vec3(0.,-.02,.55),vec3(.064,.046,.048)):sdEll(hp-vec3(0.,-.04,.63),vec3(.052,.038,.042)));
+      head=smin(head,sn,.07);
+      vec3 ep=hsp-vec3((uType>1.5)?.27:.26,.24,0.); ep.xy*=r2((uType<.5)?-.28:((uType<1.5)?-.36:-.24));
+      float earO=(uType<.5)?sdCone(ep,.135,.032,.30):((uType<1.5)?sdCone(ep,.145,.048,.26):sdCone(ep,.14,.025,.38));
+      head=smin(head,earO,.055);
+      float fur=smin(body,head,.08);
+      float m=1.;
+      if((q.z>.16&&q.y<-.16&&abs(q.x)<.22)||(uType>=.5&&uType<1.5&&hp.z>.25&&hp.y<-.01&&abs(hp.x)<.28)||(uType>=.5&&uType<1.5&&hp.z>.31&&abs(abs(hp.x)-.14)<.055&&abs(hp.y-.17)<.032)||(uType<.5&&hp.z>.32&&hp.y<-.03&&abs(hp.x)<.16)||(uType>1.5&&hp.y<-.04&&hp.z>.12)||foxTip) m=2.;
+      if(uType>1.5&&ep.y>.25&&earO<.02) m=3.;
+      vec2 res=vec2(fur,m);
+      vec3 eyeP=hsp-((uType<.5)?vec3(.175,.045,.345):vec3(.175,.065,.335));
+      eyeP.y/=mix(1.,.16,clamp(uBlink+uHappy*.75+uSleep*.92,0.,1.));
+      res=opU(res,vec2(sdEll(eyeP,vec3(.068,.072,.052)),4.));
+      res=opU(res,vec2(ns,(uType<.5)?3.:4.));
+      res=opU(res,vec2(colr,5.)); res=opU(res,vec2(chm,6.));
+      if(uAccType>.5&&uAccType<1.5){
+        vec3 cp=hp-vec3(0.,.40,.02);
+        float cB=sdTorus(cp,vec2(.145,.032));
+        float p1=sdCone(cp-vec3(0.,.01,.13),.042,.012,.13);
+        float p2=sdCone(vec3(abs(cp.x),cp.y,cp.z)-vec3(.12,.01,.05),.038,.012,.11);
+        res=opU(res,vec2(smin(cB,min(p1,p2),.02),6.));
+        res=opU(res,vec2(length(cp-vec3(0.,.04,.16))-.026,5.));
+      } else if(uAccType>1.5&&uAccType<2.5){
+        res=opU(res,vec2(sdBox(hp-vec3(0.,.06,.36),vec3(.24,.068,.05),.03),8.));
+      } else if(uAccType>2.5){
+        res=opU(res,vec2(sdTorus(hp-vec3(0.,.58+sin(uTime*3.)*.025,0.),vec2(.23,.024)),8.));
+      }
+      return res;
+    }
+    vec3 norm(vec3 p){ vec2 e=vec2(.003,-.003); return normalize(e.xyy*mapP(p+e.xyy).x+e.yyx*mapP(p+e.yyx).x+e.yxy*mapP(p+e.yxy).x+e.xxx*mapP(p+e.xxx).x); }
+    void main(){
+      vec2 uv=(vUv-.5)*2.; vec3 ro=vec3(0.,-.02,3.22),rd=normalize(vec3(uv,-2.55));
+      float t=0.,hm=-1.;
+      for(int i=0;i<60;i++){ vec2 h=mapP(ro+rd*t); if(h.x<.0025){ hm=h.y; break; } t+=h.x; if(t>6.2)break; }
+      if(hm<0.){ vec2 su=(uv-vec2(0.,-.62))/vec2(.46,.14); float sh=exp(-dot(su,su)*2.4)*.4; if(sh<.01)discard; gl_FragColor=vec4(.02,.04,.09,sh); return; }
+      vec3 pos=ro+rd*t,n=norm(pos);
+      vec3 alb=uMain; float sp=18.,sa=.14,em=0.;
+      if(hm>1.5&&hm<2.5)alb=uBelly; else if(hm>2.5&&hm<3.5)alb=uEar; else if(hm>3.5&&hm<4.5){alb=vec3(.05,.06,.1);sp=90.;sa=.95;} else if(hm>4.5&&hm<5.5){alb=uAcc;sp=36.;sa=.45;} else if(hm>5.5&&hm<7.5){alb=vec3(.98,.8,.28);sp=68.;sa=.88;} else if(hm>7.5){alb=mix(uAcc,vec3(1.),.25);sp=96.;sa=.95;em=.45;}
+      vec3 kd=normalize(vec3(.55,.8,.72));
+      float d=max(dot(n,kd),0.),s=pow(max(dot(n,normalize(kd-rd)),0.),sp)*sa,rm=pow(1.-max(dot(n,-rd),0.),3.);
+      vec3 c=alb*(.42+d*.72)+alb*em+vec3(1.)*s+uAcc*rm*(.35+uHappy*.3);
+      gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(.92)),1.);
+    }
+  `;
+  const cs = (tp, sr) => { const s = gl.createShader(tp); gl.shaderSource(s, sr); gl.compileShader(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, cs(gl.VERTEX_SHADER, vsSrc));
+  gl.attachShader(pr, cs(gl.FRAGMENT_SHADER, fsSrc));
+  gl.linkProgram(pr);
+  const bf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, bf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const ap = gl.getAttribLocation(pr, 'aPos');
+  gl.enableVertexAttribArray(ap);
+  gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+  const U = {};
+  ['uTime','uType','uAccType','uBlink','uHappy','uSleep','uSpin','uLook','uMain','uBelly','uEar','uAcc'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
+  let lx = 0, ly = 0, mx = 0, my = 0, sleepAmt = 0, nb = performance.now() + 2200, bu = 0;
+  window.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    mx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 240));
+    my = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 220));
+  });
+  canvas.addEventListener('click', () => { previewCtrl.sleep = false; previewCtrl.happy = 1.0; renderUI(); });
+  const t0 = performance.now();
+  function loop(now) {
+    lx += (mx - lx) * 0.12; ly += (my - ly) * 0.12;
+    previewCtrl.happy = Math.max(0, previewCtrl.happy - 0.016);
+    if (previewCtrl.spin > 0) {
+      previewCtrl.spin += 0.028;
+      if (previewCtrl.spin >= 1.0) previewCtrl.spin = 0;
+    }
+    sleepAmt += ((previewCtrl.sleep ? 1.0 : 0.0) - sleepAmt) * 0.06;
+    if (now > nb) { bu = now + 150; nb = now + 2400 + Math.random() * 2800; }
+    const defCoat = state.petType === 'dog' ? 'shiba' : (state.petType === 'fox' ? 'fox' : 'cream');
+    const ct = COATS[state.petCoat] || COATS[defCoat];
+    const hex = state.accentOverride || (themesMap[state.themeName] && themesMap[state.themeName].primary) || '#38bdf8';
+    const n = parseInt(hex.slice(1), 16) || 0x38bdf8;
+    const pTypeNum = state.petType === 'dog' ? 1.0 : (state.petType === 'fox' ? 2.0 : 0.0);
+    const accNum = state.petAcc === 'crown' ? 1.0 : (state.petAcc === 'visor' ? 2.0 : (state.petAcc === 'halo' ? 3.0 : 0.0));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(pr);
+    gl.uniform1f(U.uTime, (now - t0) * 0.001);
+    gl.uniform1f(U.uType, pTypeNum);
+    gl.uniform1f(U.uAccType, accNum);
+    gl.uniform1f(U.uBlink, now < bu ? 1.0 : 0.0);
+    gl.uniform1f(U.uHappy, previewCtrl.happy);
+    gl.uniform1f(U.uSleep, sleepAmt);
+    gl.uniform1f(U.uSpin, previewCtrl.spin);
+    gl.uniform2f(U.uLook, lx, ly);
+    gl.uniform3fv(U.uMain, ct.main);
+    gl.uniform3fv(U.uBelly, ct.belly);
+    gl.uniform3fv(U.uEar, ct.ear);
+    gl.uniform3fv(U.uAcc, [((n>>16)&255)/255, ((n>>8)&255)/255, (n&255)/255]);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+document.getElementById('lang-fr').onclick = () => savePatch({ lang: 'fr' });
+document.getElementById('lang-en').onclick = () => savePatch({ lang: 'en' });
+document.getElementById('ctrl-dim').oninput = (e) => { document.getElementById('val-dim').textContent = e.target.value + '%'; savePatch({ dimming: +e.target.value }, true); };
+document.getElementById('ctrl-blur').oninput = (e) => { document.getElementById('val-blur').textContent = e.target.value + 'px'; savePatch({ glassBlur: +e.target.value }, true); };
+document.getElementById('ctrl-boot').onchange = (e) => savePatch({ bootIntro: e.target.checked });
+document.getElementById('ctrl-sketch').onchange = (e) => savePatch({ sketchReveal: e.target.checked });
+document.getElementById('ctrl-sound').onchange = (e) => savePatch({ taskVoiceEnabled: e.target.checked });
+document.getElementById('btn-save-op').onclick = () => savePatch({ operatorName: document.getElementById('ctrl-op').value.trim() || 'OPERATOR' });
+document.getElementById('ctrl-pet-on').onchange = (e) => savePatch({ petEnabled: e.target.checked });
+document.getElementById('pet-cat').onclick = () => savePatch({ petType: 'cat', petCoat: 'cream', petEnabled: true });
+document.getElementById('pet-dog').onclick = () => savePatch({ petType: 'dog', petCoat: 'shiba', petEnabled: true });
+document.getElementById('pet-fox').onclick = () => savePatch({ petType: 'fox', petCoat: 'fox', petEnabled: true });
+document.getElementById('ctrl-petsize').oninput = (e) => { document.getElementById('val-petsize').textContent = e.target.value + 'px'; savePatch({ petSize: +e.target.value }, true); };
+document.getElementById('btn-demo-treat').onclick = () => { previewCtrl.sleep = false; previewCtrl.happy = 1.0; previewCtrl.spin = 0.01; renderUI(); };
+document.getElementById('btn-demo-spin').onclick = () => { previewCtrl.sleep = false; previewCtrl.happy = 0.85; previewCtrl.spin = 0.01; renderUI(); };
+document.getElementById('btn-demo-sleep').onclick = () => { previewCtrl.sleep = !previewCtrl.sleep; renderUI(); };
+
+document.getElementById('btn-repair').onclick = async () => {
+  const r = await fetch('/api/repair', { method: 'POST', headers: apiHeaders() });
+  if (r.ok) { showToast(I18N[state.lang].repairedToast); refreshStatus(); }
+};
+document.getElementById('btn-uninstall').onclick = async () => {
+  if (!confirm(I18N[state.lang].uninstallConfirm)) return;
+  await fetch('/api/uninstall', { method: 'POST', headers: apiHeaders() });
+  showToast(I18N[state.lang].uninstalledToast);
+};
+
+async function uploadDroppedFile(file) {
+  if (!file) return;
+  const r = await fetch(`/upload?name=${encodeURIComponent(file.name)}`, {
+    method: 'POST',
+    headers: apiHeaders({ 'Content-Type': file.type || 'application/octet-stream' }),
+    body: file
+  });
+  if (!r.ok) return;
+  const info = await r.json();
+  if (info.kind === 'video') await savePatch({ wpMode: 'video', customVideo: info.url, wpEnabled: true }, true);
+  else if (info.kind === 'image') await savePatch({ wpMode: 'image', customWp: info.url, wpEnabled: true }, true);
+  showToast(I18N[state.lang].uploadedToast);
+}
+document.getElementById('file-upload').onchange = (e) => { uploadDroppedFile(e.target.files[0]); e.target.value = ''; };
+const dz = document.getElementById('dropzone');
+dz.ondragover = (e) => { e.preventDefault(); dz.style.borderColor = 'var(--accent)'; };
+dz.ondragleave = () => { dz.style.borderColor = 'var(--border)'; };
+dz.ondrop = (e) => { e.preventDefault(); dz.style.borderColor = 'var(--border)'; uploadDroppedFile(e.dataTransfer.files[0]); };
+
+async function refreshStatus() {
+  try {
+    const r = await fetch('/api/status', { headers: apiHeaders() });
+    if (!r.ok) return;
+    const d = await r.json();
+    statusData = d;
+    if (d.themes) themesMap = d.themes;
+    if (d.config) Object.assign(state, d.config);
+    renderUI();
+  } catch (e) {}
+}
+refreshStatus();
+setInterval(refreshStatus, 4000);
+</script>
+</body>
+</html>

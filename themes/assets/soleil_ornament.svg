@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 44" fill="none">
+  <defs>
+    <linearGradient id="sunArc" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#d97706" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#0284c7" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 26 Q92 8 166 26" stroke="url(#sunArc)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="92" cy="18" r="5" fill="#f59e0b" opacity="0.9"/>
+  <circle cx="92" cy="18" r="8.5" stroke="#d97706" stroke-width="1.1" opacity="0.5"/>
+</svg>

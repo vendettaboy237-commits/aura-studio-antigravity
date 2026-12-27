@@ -1,0 +1,57 @@
+{
+  "id": "arctic-frost",
+  "label": "Arctic Frost",
+  "mode": "light",
+  "seeds": {
+    "background": "#f3f8fd",
+    "foreground": "#0f172a",
+    "primary": "#0369a1",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#4338ca",
+    "sidebar": "#eaf2fae8",
+    "card": "#fffffff0",
+    "homeGlow": "#0369a126",
+    "border": "#0369a126",
+    "cardBorder": "#4338ca22",
+    "link": "#0369a1",
+    "success": "#15803d",
+    "warning": "#b45309",
+    "error": "#be123c",
+    "sidebarStrong": "#e0ecf8f5",
+    "cardStrong": "#fffffff8",
+    "borderStrong": "#0369a14d",
+    "cardBorderStrong": "#4338ca47"
+  },
+  "syntax": {
+    "comment": "#52647a",
+    "punctuation": "#475569",
+    "property": "#0369a1",
+    "deleted": "#be123c",
+    "inserted": "#15803d",
+    "tag": "#0369a1",
+    "constant": "#4338ca",
+    "number": "#b45309",
+    "string": "#0f766e",
+    "attrName": "#1d4ed8",
+    "builtin": "#0369a1",
+    "operator": "#334155",
+    "variable": "#0f172a",
+    "attrValue": "#115e59",
+    "keyword": "#4338ca",
+    "function": "#0369a1",
+    "className": "#6d28d9",
+    "regex": "#be123c"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/arctic_frost.jpg",
+      "rendering": "auto",
+      "opacity": 0.88
+    },
+    "chat": {
+      "src": "assets/arctic_frost.jpg",
+      "rendering": "auto",
+      "opacity": 0.24
+    }
+  }
+}

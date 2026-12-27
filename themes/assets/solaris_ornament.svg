@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 48" fill="none">
+  <defs>
+    <linearGradient id="solGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#f59e0b" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#fef3c7" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#d97706" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="16" y1="24" x2="80" y2="24" stroke="url(#solGrad)" stroke-width="1.5"/>
+  <line x1="112" y1="24" x2="176" y2="24" stroke="url(#solGrad)" stroke-width="1.5"/>
+  <polygon points="96,10 108,24 96,38 84,24" stroke="#fde68a" stroke-width="1.6" fill="rgba(245,158,11,0.22)"/>
+  <polygon points="96,16 102,24 96,32 90,24" fill="#fef3c7"/>
+</svg>

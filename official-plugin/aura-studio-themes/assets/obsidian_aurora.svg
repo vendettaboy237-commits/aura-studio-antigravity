@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060812"/>
+      <stop offset="55%" stop-color="#0a0f1f"/>
+      <stop offset="100%" stop-color="#05070e"/>
+    </linearGradient>
+    <radialGradient id="orbA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbC" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#0ea5e9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#818cf8" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#34d399" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .drift-a { animation: driftA 22s ease-in-out infinite alternate; transform-origin: 420px 210px; }
+      .drift-b { animation: driftB 26s ease-in-out infinite alternate; transform-origin: 1480px 240px; }
+      .drift-c { animation: driftC 19s ease-in-out infinite alternate; transform-origin: 960px 140px; }
+      .wave-1 { animation: waveMove 18s ease-in-out infinite alternate; }
+      .star { animation: twinkle 5.5s ease-in-out infinite alternate; }
+      .star2 { animation: twinkle 7.2s ease-in-out 1.8s infinite alternate; }
+      @keyframes driftA {
+        from { transform: translate(0px, 0px) scale(1); }
+        to { transform: translate(110px, 45px) scale(1.12); }
+      }
+      @keyframes driftB {
+        from { transform: translate(0px, 0px) scale(1.04); }
+        to { transform: translate(-120px, 55px) scale(0.95); }
+      }
+      @keyframes driftC {
+        from { transform: translate(-50px, 0px) scale(0.96); }
+        to { transform: translate(70px, 35px) scale(1.08); }
+      }
+      @keyframes waveMove {
+        from { transform: translateY(0px) skewX(-2deg); opacity: 0.72; }
+        to { transform: translateY(24px) skewX(2deg); opacity: 0.96; }
+      }
+      @keyframes twinkle {
+        from { opacity: 0.25; }
+        to { opacity: 0.9; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .drift-a, .drift-b, .drift-c, .wave-1, .star, .star2 { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <g class="drift-a"><ellipse cx="420" cy="210" rx="560" ry="260" fill="url(#orbA)"/></g>
+  <g class="drift-b"><ellipse cx="1480" cy="240" rx="540" ry="250" fill="url(#orbB)"/></g>
+  <g class="drift-c"><ellipse cx="960" cy="140" rx="620" ry="210" fill="url(#orbC)"/></g>
+  <path class="wave-1" d="M-120,260 C280,110 620,340 1040,190 C1380,70 1660,290 2040,150 L2040,260 C1660,400 1360,180 1020,295 C610,435 280,210 -120,350 Z" fill="url(#ribbon)" opacity="0.72"/>
+  <g fill="#e2e8f0">
+    <circle class="star" cx="240" cy="140" r="1.4"/>
+    <circle class="star2" cx="520" cy="95" r="1.1"/>
+    <circle class="star" cx="810" cy="180" r="1.5"/>
+    <circle class="star2" cx="1170" cy="110" r="1.3"/>
+    <circle class="star" cx="1510" cy="165" r="1.6"/>
+    <circle class="star2" cx="1730" cy="120" r="1.2"/>
+    <circle class="star" cx="350" cy="310" r="1.0"/>
+    <circle class="star2" cx="1620" cy="340" r="1.1"/>
+    <circle class="star" cx="1310" cy="260" r="1.2"/>
+  </g>
+</svg>

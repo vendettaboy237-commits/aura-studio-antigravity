@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#170d26"/>
+      <stop offset="52%" stop-color="#100a1c"/>
+      <stop offset="100%" stop-color="#090612"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbcfe8" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#f472b6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .petalA { animation: driftA 16s linear infinite; }
+      .petalB { animation: driftB 21s linear infinite; }
+      .petalC { animation: driftC 18s linear 4s infinite; }
+      .glowPulse { animation: pulse 6s ease-in-out infinite alternate; }
+      @keyframes driftA { 0% { transform: translate(0, 0) rotate(0deg); opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.7; } 100% { transform: translate(-260px, 420px) rotate(160deg); opacity: 0; } }
+      @keyframes driftB { 0% { transform: translate(0, 0) rotate(20deg); opacity: 0; } 15% { opacity: 0.78; } 85% { opacity: 0.6; } 100% { transform: translate(-340px, 500px) rotate(-140deg); opacity: 0; } }
+      @keyframes driftC { 0% { transform: translate(0, 0) rotate(-15deg); opacity: 0; } 15% { opacity: 0.8; } 85% { opacity: 0.65; } 100% { transform: translate(-220px, 380px) rotate(120deg); opacity: 0; } }
+      @keyframes pulse { from { opacity: 0.65; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .petalA, .petalB, .petalC, .glowPulse { animation: none; } }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <circle class="glowPulse" cx="1540" cy="210" r="360" fill="url(#moonGlow)"/>
+  <circle cx="1540" cy="210" r="64" fill="#fce7f3" opacity="0.88"/>
+  <circle class="glowPulse" cx="160" cy="860" r="240" fill="url(#lanternGlow)"/>
+  <circle class="glowPulse" cx="1760" cy="880" r="220" fill="url(#lanternGlow)"/>
+  <path d="M0 910 Q320 845 640 895 T1280 885 T1920 870 L1920 1080 L0 1080 Z" fill="#0d0818"/>
+  <path d="M0 970 Q440 935 920 968 T1920 945 L1920 1080 L0 1080 Z" fill="#07040e"/>
+  <g stroke="#2a1638" stroke-linecap="round" fill="none">
+    <path d="M-20 140 Q210 190 420 110" stroke-width="10"/>
+    <path d="M180 165 Q280 230 390 210" stroke-width="5"/>
+    <path d="M1940 160 Q1710 215 1510 130" stroke-width="10"/>
+    <path d="M1740 185 Q1620 245 1520 220" stroke-width="5"/>
+  </g>
+  <g fill="#f472b6" opacity="0.72">
+    <circle cx="110" cy="145" r="26"/><circle cx="165" cy="128" r="22"/><circle cx="240" cy="152" r="28"/><circle cx="325" cy="126" r="20"/><circle cx="385" cy="108" r="18"/><circle cx="355" cy="205" r="17"/>
+    <circle cx="1820" cy="162" r="28"/><circle cx="1755" cy="142" r="22"/><circle cx="1675" cy="168" r="26"/><circle cx="1595" cy="146" r="20"/><circle cx="1530" cy="128" r="18"/><circle cx="1555" cy="215" r="16"/>
+  </g>
+  <g fill="#fbcfe8" opacity="0.82">
+    <ellipse class="petalA" cx="410" cy="150" rx="8" ry="4"/>
+    <ellipse class="petalB" cx="1620" cy="170" rx="9" ry="4.5"/>
+    <ellipse class="petalC" cx="1440" cy="110" rx="7" ry="3.5"/>
+    <ellipse class="petalA" cx="1780" cy="230" rx="8" ry="4"/>
+    <ellipse class="petalB" cx="280" cy="210" rx="7" ry="3.5"/>
+  </g>
+</svg>

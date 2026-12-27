@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="swSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#120926"/>
+      <stop offset="56%" stop-color="#0b0818"/>
+      <stop offset="100%" stop-color="#060410"/>
+    </linearGradient>
+    <linearGradient id="sunG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f0abfc"/>
+      <stop offset="52%" stop-color="#e879f9"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="horGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .pulseSun { animation: sunP 8s ease-in-out infinite alternate; }
+      .gridGlow { animation: gGlow 6s ease-in-out infinite alternate; }
+      @keyframes sunP { from { opacity: 0.78; transform: translateY(0); } to { opacity: 0.98; transform: translateY(-6px); } }
+      @keyframes gGlow { from { opacity: 0.28; } to { opacity: 0.52; } }
+      @media (prefers-reduced-motion: reduce) { .pulseSun, .gridGlow { animation: none; } }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#swSky)"/>
+  <ellipse cx="960" cy="760" rx="820" ry="260" fill="url(#horGlow)"/>
+  <g class="pulseSun">
+    <path d="M790 760 A170 170 0 0 1 1130 760 Z" fill="url(#sunG)" opacity="0.65"/>
+    <rect x="780" y="695" width="360" height="9" fill="#0b0818"/>
+    <rect x="780" y="718" width="360" height="11" fill="#0b0818"/>
+    <rect x="780" y="742" width="360" height="13" fill="#0b0818"/>
+  </g>
+  <rect x="0" y="760" width="1920" height="320" fill="#070514" opacity="0.88"/>
+  <g class="gridGlow" stroke="#22d3ee" stroke-width="1.4" opacity="0.4">
+    <line x1="0" y1="760" x2="1920" y2="760" stroke="#e879f9" stroke-width="2"/>
+    <line x1="0" y1="805" x2="1920" y2="805"/>
+    <line x1="0" y1="860" x2="1920" y2="860"/>
+    <line x1="0" y1="930" x2="1920" y2="930"/>
+    <line x1="0" y1="1015" x2="1920" y2="1015"/>
+    <line x1="960" y1="760" x2="960" y2="1080"/>
+    <line x1="840" y1="760" x2="540" y2="1080"/>
+    <line x1="1080" y1="760" x2="1380" y2="1080"/>
+    <line x1="720" y1="760" x2="120" y2="1080"/>
+    <line x1="1200" y1="760" x2="1800" y2="1080"/>
+  </g>
+</svg>

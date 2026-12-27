@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 48" fill="none">
+  <defs>
+    <linearGradient id="matGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#15803d" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#15803d" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#b45309" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 26 Q96 16 174 26" stroke="url(#matGrad)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M96 14 C103 18 103 26 96 30 C89 26 89 18 96 14 Z" fill="#15803d" opacity="0.88"/>
+  <path d="M84 22 C88 20 91 22 93 25 C89 27 86 25 84 22 Z" fill="#22c55e" opacity="0.8"/>
+  <path d="M108 22 C104 20 101 22 99 25 C103 27 106 25 108 22 Z" fill="#22c55e" opacity="0.8"/>
+</svg>

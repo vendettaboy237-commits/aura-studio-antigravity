@@ -1,0 +1,21 @@
+{
+  "name": "aura-studio-themes",
+  "displayName": "Aura Studio Themes",
+  "description": "10 official WCAG-verified Aura Studio themes for Antigravity by Vendetta 237 (FR/EN): 7 Dark & 3 Light palettes, syntax highlighting, and bespoke + animated SVG wallpapers.",
+  "version": "2.1.0",
+  "author": {
+    "name": "Vendetta 237",
+    "url": "https://github.com/vendettaboy237-commits"
+  },
+  "homepage": "https://github.com/vendettaboy237-commits/aura-studio-antigravity",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vendettaboy237-commits/aura-studio-antigravity"
+  },
+  "logo": "assets/aura_logo.jpg",
+  "suggestedPrompts": [
+    "Personnalise les couleurs de mon thème Aura Nebula ou Sakura Kyoto",
+    "Customize my Aura Studio theme palette or add a new wallpaper",
+    "Create a matching Light or Dark theme variant"
+  ]
+}

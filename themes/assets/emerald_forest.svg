@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="fbg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#071915"/>
+      <stop offset="50%" stop-color="#06120f"/>
+      <stop offset="100%" stop-color="#030a08"/>
+    </linearGradient>
+    <radialGradient id="canopyA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#10b981" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="canopyB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .fly1 { animation: float1 9s ease-in-out infinite alternate; }
+      .fly2 { animation: float2 12s ease-in-out infinite alternate; }
+      .mist { animation: mistShift 20s ease-in-out infinite alternate; }
+      @keyframes float1 { from { transform: translate(0, 0); opacity: 0.35; } to { transform: translate(45px, -38px); opacity: 0.95; } }
+      @keyframes float2 { from { transform: translate(0, 0); opacity: 0.85; } to { transform: translate(-55px, -28px); opacity: 0.3; } }
+      @keyframes mistShift { from { transform: translateX(-30px); } to { transform: translateX(35px); } }
+      @media (prefers-reduced-motion: reduce) { .fly1, .fly2, .mist { animation: none; } }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#fbg)"/>
+  <ellipse cx="420" cy="140" rx="560" ry="260" fill="url(#canopyA)"/>
+  <ellipse cx="1520" cy="180" rx="520" ry="240" fill="url(#canopyB)"/>
+  <g class="mist" opacity="0.24">
+    <ellipse cx="960" cy="920" rx="1100" ry="180" fill="#2dd4bf"/>
+  </g>
+  <path d="M0 890 L90 770 L165 880 L250 730 L345 875 L460 810 L560 910 L1380 910 L1490 795 L1600 885 L1710 740 L1825 875 L1920 790 L1920 1080 L0 1080 Z" fill="#04100d"/>
+  <path d="M0 950 Q480 915 960 952 T1920 935 L1920 1080 L0 1080 Z" fill="#020806"/>
+  <g fill="#a7f3d0">
+    <circle class="fly1" cx="260" cy="240" r="3.2"/>
+    <circle class="fly2" cx="440" cy="310" r="2.4"/>
+    <circle class="fly1" cx="1560" cy="260" r="3.5"/>
+    <circle class="fly2" cx="1710" cy="370" r="2.6"/>
+    <circle class="fly1" cx="1410" cy="180" r="2.2"/>
+    <circle class="fly2" cx="190" cy="680" r="2.8"/>
+    <circle class="fly1" cx="1680" cy="720" r="3.0"/>
+  </g>
+</svg>

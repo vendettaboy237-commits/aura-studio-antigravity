@@ -1,0 +1,57 @@
+{
+  "id": "cyber-tokyo",
+  "label": "Cyber Tokyo",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0a0e17",
+    "foreground": "#f4f4f8",
+    "primary": "#fb7185",
+    "primaryForeground": "#19060b",
+    "codeForeground": "#5eead4",
+    "sidebar": "#070b13e0",
+    "card": "#101726e6",
+    "homeGlow": "#f43f5e33",
+    "border": "#2dd4bf2e",
+    "cardBorder": "#fb718530",
+    "link": "#2dd4bf",
+    "success": "#34d399",
+    "warning": "#facc15",
+    "error": "#f43f5e",
+    "sidebarStrong": "#060910f2",
+    "cardStrong": "#121b2cf5",
+    "borderStrong": "#2dd4bf59",
+    "cardBorderStrong": "#fb718559"
+  },
+  "syntax": {
+    "comment": "#7e8ca8",
+    "punctuation": "#94a3b8",
+    "property": "#5eead4",
+    "deleted": "#f43f5e",
+    "inserted": "#34d399",
+    "tag": "#fb7185",
+    "constant": "#f472b6",
+    "number": "#facc15",
+    "string": "#67e8f9",
+    "attrName": "#fda4af",
+    "builtin": "#2dd4bf",
+    "operator": "#cbd5e1",
+    "variable": "#f1f5f9",
+    "attrValue": "#99f6e4",
+    "keyword": "#fb7185",
+    "function": "#2dd4bf",
+    "className": "#fde047",
+    "regex": "#f9a8d4"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/cyber_tokyo.jpg",
+      "rendering": "auto",
+      "opacity": 0.92
+    },
+    "chat": {
+      "src": "assets/cyber_tokyo.jpg",
+      "rendering": "auto",
+      "opacity": 0.30
+    }
+  }
+}

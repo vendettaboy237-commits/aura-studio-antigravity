@@ -1,0 +1,57 @@
+{
+  "id": "aura-nebula",
+  "label": "Aura Nebula",
+  "mode": "dark",
+  "seeds": {
+    "background": "#090d18",
+    "foreground": "#f1f5f9",
+    "primary": "#38bdf8",
+    "primaryForeground": "#06121e",
+    "codeForeground": "#c4b5fd",
+    "sidebar": "#070a14e0",
+    "card": "#0f1628e6",
+    "homeGlow": "#38bdf833",
+    "border": "#38bdf82e",
+    "cardBorder": "#a855f730",
+    "link": "#7dd3fc",
+    "success": "#4ade80",
+    "warning": "#fbbf24",
+    "error": "#fb7185",
+    "sidebarStrong": "#060912f2",
+    "cardStrong": "#111a2ef5",
+    "borderStrong": "#38bdf859",
+    "cardBorderStrong": "#a855f759"
+  },
+  "syntax": {
+    "comment": "#7c8db5",
+    "punctuation": "#94a3b8",
+    "property": "#7dd3fc",
+    "deleted": "#fb7185",
+    "inserted": "#4ade80",
+    "tag": "#f472b6",
+    "constant": "#c084fc",
+    "number": "#fbbf24",
+    "string": "#6ee7b7",
+    "attrName": "#93c5fd",
+    "builtin": "#38bdf8",
+    "operator": "#cbd5e1",
+    "variable": "#e2e8f0",
+    "attrValue": "#a7f3d0",
+    "keyword": "#c084fc",
+    "function": "#38bdf8",
+    "className": "#fcd34d",
+    "regex": "#fda4af"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/aura_nebula.jpg",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chat": {
+      "src": "assets/aura_nebula.jpg",
+      "rendering": "auto",
+      "opacity": 0.34
+    }
+  }
+}

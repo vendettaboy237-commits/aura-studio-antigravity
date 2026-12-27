@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 48" fill="none">
+  <defs>
+    <linearGradient id="emGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#34d399" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#2dd4bf" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M14 25 C50 25 70 17 96 24 C122 31 142 23 178 25" stroke="url(#emGrad)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M96 10 C105 16 105 28 96 36 C87 28 87 16 96 10 Z" fill="#34d399" opacity="0.88"/>
+  <path d="M96 13 V33" stroke="#ecfdf5" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="62" cy="20" r="2" fill="#6ee7b7" opacity="0.85"/>
+  <circle cx="130" cy="27" r="2" fill="#5eead4" opacity="0.85"/>
+</svg>

@@ -1,0 +1,57 @@
+{
+  "id": "matcha-zen",
+  "label": "Matcha Zen",
+  "mode": "light",
+  "seeds": {
+    "background": "#f5f7f0",
+    "foreground": "#14221a",
+    "primary": "#15803d",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#92400e",
+    "sidebar": "#ecf1e3e8",
+    "card": "#fffffcf2",
+    "homeGlow": "#15803d24",
+    "border": "#15803d26",
+    "cardBorder": "#92400e22",
+    "link": "#15803d",
+    "success": "#15803d",
+    "warning": "#b45309",
+    "error": "#be123c",
+    "sidebarStrong": "#e2ead6f5",
+    "cardStrong": "#fffffcf8",
+    "borderStrong": "#15803d4d",
+    "cardBorderStrong": "#92400e47"
+  },
+  "syntax": {
+    "comment": "#506356",
+    "punctuation": "#475c4e",
+    "property": "#15803d",
+    "deleted": "#be123c",
+    "inserted": "#15803d",
+    "tag": "#166534",
+    "constant": "#92400e",
+    "number": "#b45309",
+    "string": "#0f766e",
+    "attrName": "#166534",
+    "builtin": "#15803d",
+    "operator": "#2d4034",
+    "variable": "#14221a",
+    "attrValue": "#115e59",
+    "keyword": "#15803d",
+    "function": "#92400e",
+    "className": "#0369a1",
+    "regex": "#be123c"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/matcha_zen.svg",
+      "rendering": "auto",
+      "opacity": 0.88
+    },
+    "chat": {
+      "src": "assets/matcha_zen.svg",
+      "rendering": "auto",
+      "opacity": 0.26
+    }
+  }
+}

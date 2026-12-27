@@ -1,0 +1,57 @@
+{
+  "id": "solaris-gold",
+  "label": "Solaris Gold",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0e0c09",
+    "foreground": "#fffbeb",
+    "primary": "#fbbf24",
+    "primaryForeground": "#140f05",
+    "codeForeground": "#fde68a",
+    "sidebar": "#0a0907e0",
+    "card": "#17130de8",
+    "homeGlow": "#fbbf2430",
+    "border": "#fbbf242e",
+    "cardBorder": "#f59e0b2c",
+    "link": "#fcd34d",
+    "success": "#4ade80",
+    "warning": "#fbbf24",
+    "error": "#fb7185",
+    "sidebarStrong": "#080705f2",
+    "cardStrong": "#1e1911f5",
+    "borderStrong": "#fbbf2459",
+    "cardBorderStrong": "#f59e0b59"
+  },
+  "syntax": {
+    "comment": "#a8997e",
+    "punctuation": "#c4b69d",
+    "property": "#fcd34d",
+    "deleted": "#fb7185",
+    "inserted": "#4ade80",
+    "tag": "#fbbf24",
+    "constant": "#fdba74",
+    "number": "#f59e0b",
+    "string": "#bef264",
+    "attrName": "#fde68a",
+    "builtin": "#fbbf24",
+    "operator": "#d6cfc2",
+    "variable": "#fffbeb",
+    "attrValue": "#a7f3d0",
+    "keyword": "#fbbf24",
+    "function": "#fde68a",
+    "className": "#fdba74",
+    "regex": "#fda4af"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/solaris_gold.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chat": {
+      "src": "assets/solaris_gold.svg",
+      "rendering": "auto",
+      "opacity": 0.36
+    }
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 56" fill="none">
+  <defs>
+    <linearGradient id="auraLine" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#a855f7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="auraDiamond" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 28 C44 28, 62 18, 84 28" stroke="url(#auraLine)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M184 28 C152 28, 134 18, 112 28" stroke="url(#auraLine)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M98 8 L104 22 L118 28 L104 34 L98 48 L92 34 L78 28 L92 22 Z" fill="url(#auraDiamond)" opacity="0.95"/>
+  <circle cx="56" cy="24" r="2" fill="#7dd3fc" opacity="0.85"/>
+  <circle cx="140" cy="24" r="2" fill="#c084fc" opacity="0.85"/>
+</svg>

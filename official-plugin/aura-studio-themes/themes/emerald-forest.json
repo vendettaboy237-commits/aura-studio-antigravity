@@ -1,0 +1,57 @@
+{
+  "id": "emerald-forest",
+  "label": "Emerald Forest",
+  "mode": "dark",
+  "seeds": {
+    "background": "#06130f",
+    "foreground": "#ecfdf5",
+    "primary": "#34d399",
+    "primaryForeground": "#04150e",
+    "codeForeground": "#5eead4",
+    "sidebar": "#05100de0",
+    "card": "#0b1e18e8",
+    "homeGlow": "#34d39930",
+    "border": "#34d3992e",
+    "cardBorder": "#2dd4bf2e",
+    "link": "#6ee7b7",
+    "success": "#4ade80",
+    "warning": "#fbbf24",
+    "error": "#fb7185",
+    "sidebarStrong": "#040d0af2",
+    "cardStrong": "#0e261ef5",
+    "borderStrong": "#34d39959",
+    "cardBorderStrong": "#2dd4bf59"
+  },
+  "syntax": {
+    "comment": "#6da694",
+    "punctuation": "#94b8ac",
+    "property": "#6ee7b7",
+    "deleted": "#fb7185",
+    "inserted": "#4ade80",
+    "tag": "#2dd4bf",
+    "constant": "#fde68a",
+    "number": "#fbbf24",
+    "string": "#a7f3d0",
+    "attrName": "#5eead4",
+    "builtin": "#34d399",
+    "operator": "#bfe3d6",
+    "variable": "#ecfdf5",
+    "attrValue": "#86efac",
+    "keyword": "#34d399",
+    "function": "#5eead4",
+    "className": "#fcd34d",
+    "regex": "#fda4af"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/emerald_forest.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chat": {
+      "src": "assets/emerald_forest.svg",
+      "rendering": "auto",
+      "opacity": 0.36
+    }
+  }
+}
